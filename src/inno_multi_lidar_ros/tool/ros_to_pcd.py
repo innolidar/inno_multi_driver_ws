@@ -106,12 +106,12 @@ class ROS2Worker(QThread):
             t = pts_list['timestamp']
             
             #pts = np.array(pts_list, dtype=np.float32)
-            pts = np.column_stack((x, y, z, i, r, t)).astype(np.float32)
+            pts = np.column_stack((x, y, z, i, r, t)).astype(np.float64)
             #pts = np.array(list(pc2.read_points(msg,field_names=fields,skip_nans=True)), dtype=np.float32)
             #if pts.shape[0] == 0:
             #    return
             #pts = np.array(list(pts_gen), dtype=np.float32)
-            cloud = pts[:, :5]
+            cloud = pts[:, :6]
 
             if not self.q.full():
                 self.q.put(cloud)
